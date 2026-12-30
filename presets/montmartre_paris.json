@@ -1,0 +1,30 @@
+{
+  "id": "montmartre_paris",
+  "name": "Montmartre — Place du Tertre & Abords",
+  "description": "Hilly European historic district in Paris, France. Demonstrates RoyoTerra universality across hemispheres, steep topography (DEM), dense OSM heights, and architectural profiles without code changes.",
+  "region": "Paris, France",
+  "country_code": "FR",
+  "bbox": {
+    "south": 48.88555,
+    "west": 2.33960,
+    "north": 48.88760,
+    "east": 2.34320
+  },
+  "default_spawn": {
+    "lat": 48.88652,
+    "lon": 2.34085,
+    "heading_deg": 65,
+    "mode": "walk",
+    "note": "Edge of Place du Tertre looking east toward historic blocks"
+  },
+  "default_time_hour": 15.5,
+  "local_utc_offset": 1,
+  "architectural_profile": "european_classic",
+  "providers": {
+    "elevation": "auto",
+    "buildings": ["osm", "overture"],
+    "canopy": "meta_chmv2",
+    "aerial": "eox_s2",
+    "streetview": ["panoramax", "kartaview", "mapillary"]
+  }
+}

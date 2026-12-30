@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0.0",
+  "engine": "RoyoTerra",
+  "engine_version": "0.1.0",
+  "generated_at": "2026-12-30T00:02:28.734653+00:00",
+  "build_seconds": 8.97,
+  "id": "montmartre_paris",
+  "name": "Montmartre — Place du Tertre & Abords",
+  "description": "Hilly European historic district in Paris, France. Demonstrates RoyoTerra universality across hemispheres, steep topography (DEM), dense OSM heights, and architectural profiles without code changes.",
+  "region": "Paris, France",
+  "country_code": "FR",
+  "architectural_profile": "european_classic",
+  "axes": "east,north,up",
+  "bbox": {
+    "south": 48.88555,
+    "west": 2.3396,
+    "north": 48.8876,
+    "east": 2.3432
+  },
+  "origin_wgs84": {
+    "lat": 48.886575,
+    "lon": 2.3414,
+    "min_elev_m": 104.83
+  },
+  "default_time_hour": 15.5,
+  "local_utc_offset": 1.0,
+  "spawn": {
+    "east": -40.34,
+    "north": -6.12,
+    "ground_y": 25.55,
+    "heading_deg": 65.0,
+    "mode": "walk"
+  },
+  "focus_corners_local": [],
+  "files": {
+    "terrain": "terrain.json",
+    "world": "world.json",
+    "buildings_geojson": "buildings.geojson",
+    "streetview": "streetview.json",
+    "glb": "city.glb",
+    "aerial": "aerial.jpg",
+    "voxcity_recipe": "voxcity_recipe.json"
+  },
+  "aerial": {
+    "available": true,
+    "file": "aerial.jpg",
+    "source_id": "eox_s2cloudless_2024",
+    "license": "CC BY 4.0",
+    "attribution": "Contains modified Copernicus Sentinel data 2024, © EOX IT Services GmbH"
+  },
+  "glb": {
+    "file": "city.glb",
+    "bytes": 704232,
+    "geometries": 4
+  },
+  "streetview_summary": {
+    "total_images": 20,
+    "providers": {
+      "panoramax": {
+        "status": "ok",
+        "count": 10
+      },
+      "kartaview": {
+        "status": "ok",
+        "count": 10
+      },
+      "mapillary": {
+        "status": "skipped_no_token",
+        "count": 0
+      }
+    }
+  },
+  "stats": {
+    "buildings_total": 157,
+    "buildings_provenance": {
+      "real": 2,
+      "estimated": 109,
+      "inferred": 46
+    },
+    "buildings_by_height_source": {
+      "footprint_heuristic": 46,
+      "osm_height": 2,
+      "osm_levels": 84,
+      "overture_floors": 18,
+      "overture_height": 7
+    },
+    "buildings_by_footprint_source": {
+      "osm": 1,
+      "osm+overture": 125,
+      "overture": 31
+    },
+    "roads_total": 122,
+    "trees_total": 140,
+    "trees_provenance": {
+      "real": 62,
+      "estimated": 78,
+      "inferred": 0
+    },
+    "barriers_total": 31,
+    "barriers_provenance": {
+      "real": 31,
+      "estimated": 0,
+      "inferred": 0
+    },
+    "areas_total": 4,
+    "props_total": 72,
+    "terrain_relief_m": 31.51,
+    "area_width_m": 264.0,
+    "area_depth_m": 228.0
+  },
+  "sources": [
+    {
+      "id": "copernicus_dem_glo30",
+      "name": "Copernicus DEM GLO-30",
+      "role": "elevation",
+      "license": "Copernicus DEM Open License",
+      "attribution": "© ESA, European Union, DLR, Airbus",
+      "url": "https://registry.opendata.aws/copernicus-dem/",
+      "status": "used",
+      "feature_count": 4096,
+      "resolution": "30 m (EGM2008 orthometric)",
+      "notes": "Elevation range 104.8–136.3 m (relief 31.5 m)"
+    },
+    {
+      "id": "openstreetmap",
+      "name": "OpenStreetMap (Overpass API)",
+      "role": "vectors_semantics",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "status": "used",
+      "feature_count": 3095,
+      "resolution": "Community-surveyed vector geometry",
+      "notes": "Loaded from local cache"
+    },
+    {
+      "id": "overture_buildings",
+      "name": "Overture Maps Buildings (2026-12-16.0)",
+      "role": "buildings",
+      "license": "ODbL 1.0 / CDLA-Permissive-2.0",
+      "attribution": "© Overture Maps Foundation (OSM, Microsoft, Google, Esri)",
+      "url": "https://overturemaps.org/",
+      "status": "used",
+      "feature_count": 197,
+      "resolution": "Multi-source fused building polygons + heights",
+      "notes": "Cached: 197 footprints (13 with height, 126 with floors)"
+    },
+    {
+      "id": "meta_wri_chmv2",
+      "name": "Meta / WRI Canopy Height Maps V2 (DINOv3)",
+      "role": "vegetation",
+      "license": "CC BY 4.0",
+      "attribution": "© Meta & World Resources Institute (WRI)",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "status": "used",
+      "feature_count": 100,
+      "resolution": "~1.2 m/px (EPSG:3857 zoom-10 COG)",
+      "notes": "Loaded from local cache"
+    },
+    {
+      "id": "eox_s2cloudless_2024",
+      "name": "EOX Sentinel-2 Cloudless 2024",
+      "role": "aerial_imagery",
+      "license": "CC BY 4.0",
+      "attribution": "Contains modified Copernicus Sentinel data 2024, © EOX IT Services GmbH",
+      "url": "https://s2maps.eu/",
+      "status": "used",
+      "feature_count": 1,
+      "resolution": "10 m global mosaic (cropped & cacheable)",
+      "notes": "Legally redistributable base imagery; client also supports optional live high-res Esri tiles with attribution."
+    },
+    {
+      "id": "panoramax",
+      "name": "Panoramax (Open STAC API)",
+      "role": "street_level_imagery",
+      "license": "CC BY-SA 4.0 / Etalab 2.0",
+      "attribution": "© Panoramax & contributors",
+      "url": "https://panoramax.xyz/",
+      "status": "used",
+      "feature_count": 10,
+      "resolution": null,
+      "notes": "Token-free federated street imagery probe"
+    },
+    {
+      "id": "kartaview",
+      "name": "KartaView",
+      "role": "street_level_imagery",
+      "license": "CC BY-SA 4.0",
+      "attribution": "© Grab & KartaView contributors",
+      "url": "https://kartaview.org/",
+      "status": "used",
+      "feature_count": 10,
+      "resolution": null,
+      "notes": "Token-free open street imagery probe"
+    },
+    {
+      "id": "mapillary",
+      "name": "Mapillary API v4",
+      "role": "street_level_imagery",
+      "license": "CC BY-SA 4.0",
+      "attribution": "© Mapillary / Meta contributors",
+      "url": "https://www.mapillary.com/developer",
+      "status": "skipped",
+      "feature_count": 0,
+      "resolution": null,
+      "notes": "Set MAPILLARY_TOKEN env var to query Mapillary imagery (free developer key)."
+    }
+  ]
+}

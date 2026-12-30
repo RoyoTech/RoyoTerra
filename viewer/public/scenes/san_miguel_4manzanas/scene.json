@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "engine": "RoyoTerra",
+  "engine_version": "0.1.0",
+  "generated_at": "2026-12-30T00:02:16.643405+00:00",
+  "build_seconds": 11.05,
+  "id": "san_miguel_4manzanas",
+  "name": "San Miguel — Barrio Llico (4 Manzanas)",
+  "description": "Cuatro manzanas delimitadas por Frankfort, Llico, Avenida Departamental y San Francisco, San Miguel, Santiago de Chile. Laboratorio primario de validación de RoyoTerra.",
+  "region": "Santiago, Chile",
+  "country_code": "CL",
+  "architectural_profile": "latin_residential",
+  "axes": "east,north,up",
+  "bbox": {
+    "south": -33.50555,
+    "west": -70.6496,
+    "north": -33.5033,
+    "east": -70.64635
+  },
+  "origin_wgs84": {
+    "lat": -33.504425,
+    "lon": -70.647975,
+    "min_elev_m": 551.61
+  },
+  "default_time_hour": 16.5,
+  "local_utc_offset": -3.0,
+  "spawn": {
+    "east": -13.47,
+    "north": -65.99,
+    "ground_y": 4.34,
+    "heading_deg": -28.0,
+    "mode": "walk"
+  },
+  "focus_corners_local": [
+    [
+      -117.26,
+      -39.26
+    ],
+    [
+      80.93,
+      -91.39
+    ],
+    [
+      110.2,
+      21.63
+    ],
+    [
+      -88.37,
+      72.32
+    ]
+  ],
+  "files": {
+    "terrain": "terrain.json",
+    "world": "world.json",
+    "buildings_geojson": "buildings.geojson",
+    "streetview": "streetview.json",
+    "glb": "city.glb",
+    "aerial": "aerial.jpg",
+    "voxcity_recipe": "voxcity_recipe.json"
+  },
+  "aerial": {
+    "available": true,
+    "file": "aerial.jpg",
+    "source_id": "eox_s2cloudless_2024",
+    "license": "CC BY 4.0",
+    "attribution": "Contains modified Copernicus Sentinel data 2024, © EOX IT Services GmbH"
+  },
+  "glb": {
+    "file": "city.glb",
+    "bytes": 740196,
+    "geometries": 4
+  },
+  "streetview_summary": {
+    "total_images": 0,
+    "providers": {
+      "panoramax": {
+        "status": "ok",
+        "count": 0
+      },
+      "kartaview": {
+        "status": "ok",
+        "count": 0
+      },
+      "mapillary": {
+        "status": "skipped_no_token",
+        "count": 0
+      }
+    }
+  },
+  "stats": {
+    "buildings_total": 285,
+    "buildings_provenance": {
+      "real": 0,
+      "estimated": 1,
+      "inferred": 284
+    },
+    "buildings_by_height_source": {
+      "footprint_heuristic": 284,
+      "osm_levels": 1
+    },
+    "buildings_by_footprint_source": {
+      "osm+overture": 75,
+      "overture": 210
+    },
+    "roads_total": 30,
+    "trees_total": 194,
+    "trees_provenance": {
+      "real": 0,
+      "estimated": 157,
+      "inferred": 37
+    },
+    "barriers_total": 180,
+    "barriers_provenance": {
+      "real": 0,
+      "estimated": 0,
+      "inferred": 180
+    },
+    "areas_total": 4,
+    "props_total": 55,
+    "terrain_relief_m": 5.46,
+    "area_width_m": 302.0,
+    "area_depth_m": 249.6
+  },
+  "sources": [
+    {
+      "id": "copernicus_dem_glo30",
+      "name": "Copernicus DEM GLO-30",
+      "role": "elevation",
+      "license": "Copernicus DEM Open License",
+      "attribution": "© ESA, European Union, DLR, Airbus",
+      "url": "https://registry.opendata.aws/copernicus-dem/",
+      "status": "used",
+      "feature_count": 4096,
+      "resolution": "30 m (EGM2008 orthometric)",
+      "notes": "Elevation range 551.6–557.1 m (relief 5.5 m)"
+    },
+    {
+      "id": "openstreetmap",
+      "name": "OpenStreetMap (Overpass API)",
+      "role": "vectors_semantics",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "status": "used",
+      "feature_count": 837,
+      "resolution": "Community-surveyed vector geometry",
+      "notes": "Loaded from local cache"
+    },
+    {
+      "id": "overture_buildings",
+      "name": "Overture Maps Buildings (2026-12-16.0)",
+      "role": "buildings",
+      "license": "ODbL 1.0 / CDLA-Permissive-2.0",
+      "attribution": "© Overture Maps Foundation (OSM, Microsoft, Google, Esri)",
+      "url": "https://overturemaps.org/",
+      "status": "used",
+      "feature_count": 327,
+      "resolution": "Multi-source fused building polygons + heights",
+      "notes": "Cached: 327 footprints (0 with height, 1 with floors)"
+    },
+    {
+      "id": "meta_wri_chmv2",
+      "name": "Meta / WRI Canopy Height Maps V2 (DINOv3)",
+      "role": "vegetation",
+      "license": "CC BY 4.0",
+      "attribution": "© Meta & World Resources Institute (WRI)",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "status": "used",
+      "feature_count": 137,
+      "resolution": "~1.2 m/px (EPSG:3857 zoom-10 COG)",
+      "notes": "Loaded from local cache"
+    },
+    {
+      "id": "eox_s2cloudless_2024",
+      "name": "EOX Sentinel-2 Cloudless 2024",
+      "role": "aerial_imagery",
+      "license": "CC BY 4.0",
+      "attribution": "Contains modified Copernicus Sentinel data 2024, © EOX IT Services GmbH",
+      "url": "https://s2maps.eu/",
+      "status": "used",
+      "feature_count": 1,
+      "resolution": "10 m global mosaic (cropped & cacheable)",
+      "notes": "Legally redistributable base imagery; client also supports optional live high-res Esri tiles with attribution."
+    },
+    {
+      "id": "panoramax",
+      "name": "Panoramax (Open STAC API)",
+      "role": "street_level_imagery",
+      "license": "CC BY-SA 4.0 / Etalab 2.0",
+      "attribution": "© Panoramax & contributors",
+      "url": "https://panoramax.xyz/",
+      "status": "empty",
+      "feature_count": 0,
+      "resolution": null,
+      "notes": "Token-free federated street imagery probe"
+    },
+    {
+      "id": "kartaview",
+      "name": "KartaView",
+      "role": "street_level_imagery",
+      "license": "CC BY-SA 4.0",
+      "attribution": "© Grab & KartaView contributors",
+      "url": "https://kartaview.org/",
+      "status": "empty",
+      "feature_count": 0,
+      "resolution": null,
+      "notes": "Token-free open street imagery probe"
+    },
+    {
+      "id": "mapillary",
+      "name": "Mapillary API v4",
+      "role": "street_level_imagery",
+      "license": "CC BY-SA 4.0",
+      "attribution": "© Mapillary / Meta contributors",
+      "url": "https://www.mapillary.com/developer",
+      "status": "skipped",
+      "feature_count": 0,
+      "resolution": null,
+      "notes": "Set MAPILLARY_TOKEN env var to query Mapillary imagery (free developer key)."
+    }
+  ]
+}

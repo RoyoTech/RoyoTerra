@@ -1,0 +1,37 @@
+{
+  "id": "san_miguel_4manzanas",
+  "name": "San Miguel — Barrio Llico (4 Manzanas)",
+  "description": "Cuatro manzanas delimitadas por Frankfort, Llico, Avenida Departamental y San Francisco, San Miguel, Santiago de Chile. Laboratorio primario de validación de RoyoTerra.",
+  "region": "Santiago, Chile",
+  "country_code": "CL",
+  "bbox": {
+    "south": -33.50555,
+    "west": -70.64960,
+    "north": -33.50330,
+    "east": -70.64635
+  },
+  "focus_polygon_notes": "Corner intersections verified via OSM: Departamental & San Francisco (-33.504779, -70.649237), Departamental & Frankfort (-33.505249, -70.647104), Frankfort & Llico (-33.504230, -70.646789), Llico & San Francisco (-33.503773, -70.648926).",
+  "focus_corners": [
+    [-70.649237, -33.504779],
+    [-70.647104, -33.505249],
+    [-70.646789, -33.504230],
+    [-70.648926, -33.503773]
+  ],
+  "default_spawn": {
+    "lat": -33.50502,
+    "lon": -70.64812,
+    "heading_deg": -28,
+    "mode": "walk",
+    "note": "Sidewalk on Avenida Departamental looking north into Barrio Llico's four blocks"
+  },
+  "default_time_hour": 16.5,
+  "local_utc_offset": -3,
+  "architectural_profile": "latin_residential",
+  "providers": {
+    "elevation": "auto",
+    "buildings": ["osm", "overture"],
+    "canopy": "meta_chmv2",
+    "aerial": "eox_s2",
+    "streetview": ["panoramax", "kartaview", "mapillary"]
+  }
+}

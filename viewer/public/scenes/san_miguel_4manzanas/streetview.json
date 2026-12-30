@@ -1,0 +1,18 @@
+{
+  "providers": {
+    "panoramax": {
+      "status": "ok",
+      "count": 0
+    },
+    "kartaview": {
+      "status": "ok",
+      "count": 0
+    },
+    "mapillary": {
+      "status": "skipped_no_token",
+      "count": 0
+    }
+  },
+  "total_images": 0,
+  "samples": []
+}

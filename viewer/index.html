@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoyoTerra — Open 3D Digital Twin Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="scene-canvas"></canvas>
+
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="loading-card">
+        <div class="brand-mark">RT</div>
+        <h1>RoyoTerra</h1>
+        <p id="loading-status">Loading open geospatial digital twin…</p>
+        <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+      </div>
+    </div>
+
+    <header class="top-bar glass">
+      <div class="brand">
+        <span class="brand-badge">RT</span>
+        <div>
+          <div class="brand-title">RoyoTerra</div>
+          <div class="brand-sub" id="scene-subtitle">Digital Twin Engine</div>
+        </div>
+      </div>
+      <div class="top-controls">
+        <select id="scene-select" class="select-input" title="Switch territory"></select>
+        <div class="mode-pills" role="group" aria-label="Navigation mode">
+          <button id="btn-mode-walk" class="pill active" title="First-person walk (V / W-A-S-D)">Walk</button>
+          <button id="btn-mode-fly" class="pill" title="Free flight (F)">Fly</button>
+          <button id="btn-mode-orbit" class="pill" title="Aerial overview (O)">Orbit</button>
+        </div>
+        <button id="btn-toggle-panel" class="icon-btn" title="Toggle Inspector & Controls">Controls</button>
+      </div>
+    </header>
+
+    <aside id="control-panel" class="control-panel glass">
+      <div class="panel-section">
+        <div class="section-label">Environment &amp; Data Layers</div>
+        <label class="slider-row">
+          <span>Solar Time <strong id="time-label">16:30</strong></span>
+          <input id="time-slider" type="range" min="5" max="21" step="0.25" value="16.5" />
+        </label>
+        <label class="field-row">
+          <span>Ground Layer</span>
+          <select id="basemap-select" class="select-input compact">
+            <option value="vector">Clean Urban Vector</option>
+            <option value="eox">Sentinel-2 (CC BY 4.0)</option>
+            <option value="esri">Live Satellite (Esri)</option>
+          </select>
+        </label>
+        <div class="toggle-grid">
+          <label class="toggle-chip"><input id="chk-provenance" type="checkbox" /> Provenance Map</label>
+          <label class="toggle-chip"><input id="chk-trees" type="checkbox" checked /> Trees (CHMv2)</label>
+          <label class="toggle-chip"><input id="chk-fences" type="checkbox" checked /> Fences &amp; Walls</label>
+          <label class="toggle-chip"><input id="chk-labels" type="checkbox" checked /> Street Signs</label>
+          <label class="toggle-chip"><input id="chk-boundary" type="checkbox" checked /> Lab Perimeter</label>
+          <label class="toggle-chip"><input id="chk-shadows" type="checkbox" checked /> Shadows</label>
+        </div>
+      </div>
+
+      <div id="provenance-legend" class="panel-section hidden">
+        <div class="section-label">Data Provenance Legend</div>
+        <div class="legend-item"><span class="dot real"></span> Real — Directly measured (OSM / DEM)</div>
+        <div class="legend-item"><span class="dot estimated"></span> Estimated — ML / Satellite (Overture / CHMv2)</div>
+        <div class="legend-item"><span class="dot inferred"></span> Inferred — Procedural completion (heuris., rejas)</div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-label">Scene Fidelity Summary</div>
+        <div id="scene-stats" class="stats-grid"></div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-label">Active Open Sources</div>
+        <div id="sources-list" class="sources-list"></div>
+      </div>
+
+      <div class="panel-actions">
+        <button id="btn-reset-spawn" class="action-btn">Reset to Sidewalk</button>
+        <a id="btn-download-glb" class="action-btn primary" download>Export GLB</a>
+      </div>
+    </aside>
+
+    <div id="inspector-card" class="inspector-card glass hidden">
+      <div class="inspector-head">
+        <div>
+          <span id="insp-badge" class="prov-badge">REAL</span>
+          <h3 id="insp-title">Entity</h3>
+        </div>
+        <button id="insp-close" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <dl id="insp-body" class="insp-body"></dl>
+    </div>
+
+    <div class="minimap-wrap glass">
+      <canvas id="minimap" width="168" height="168"></canvas>
+      <div class="minimap-meta">
+        <span id="hud-mode">WALK</span>
+        <span id="hud-fps">-- FPS</span>
+      </div>
+    </div>
+
+    <div class="hints-bar glass">
+      <span><strong>WASD</strong> move</span>
+      <span><strong>Drag / Click</strong> look</span>
+      <span><strong>Shift</strong> sprint</span>
+      <span><strong>Space</strong> jump</span>
+      <span><strong>F</strong> fly</span>
+      <span><strong>O</strong> orbit</span>
+      <span><strong>P</strong> provenance</span>
+    </div>
+
+    <footer id="attribution-bar" class="attribution-bar"></footer>
+
+    <div id="crosshair" class="crosshair"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

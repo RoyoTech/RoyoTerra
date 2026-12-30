@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "royoterra"
+version = "0.1.0"
+description = "Universal open-source engine for automatic generation of 3D, georeferenced, physically navigable digital twins from open geospatial data."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Angel Royo / RoyoTech", email = "hello@royotech.dev"}]
+keywords = [
+    "digital-twin",
+    "3d-city",
+    "geospatial",
+    "openstreetmap",
+    "overture-maps",
+    "canopy-height",
+    "threejs",
+    "gltf",
+    "open-data",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "shapely>=2.0",
+    "pyproj>=3.6",
+    "rasterio>=1.3.10",
+    "duckdb>=1.0",
+    "requests>=2.31",
+    "pillow>=10.0",
+    "trimesh>=4.0",
+    "mapbox-earcut>=1.0",
+]
+
+[project.optional-dependencies]
+voxcity = ["voxcity>=1.0"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+royoterra = "royoterra.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/RoyoTech/RoyoTerra"
+Repository = "https://github.com/RoyoTech/RoyoTerra"
+Issues = "https://github.com/RoyoTech/RoyoTerra/issues"
+
+[tool.setuptools.packages.find]
+include = ["royoterra*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

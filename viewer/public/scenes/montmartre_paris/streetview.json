@@ -1,0 +1,49 @@
+{
+  "providers": {
+    "panoramax": {
+      "status": "ok",
+      "count": 10
+    },
+    "kartaview": {
+      "status": "ok",
+      "count": 10
+    },
+    "mapillary": {
+      "status": "skipped_no_token",
+      "count": 0
+    }
+  },
+  "total_images": 20,
+  "samples": [
+    {
+      "provider": "panoramax",
+      "lon": 2.3414016,
+      "lat": 48.8865688,
+      "url": "https://panoramax.openstreetmap.fr/derivates/47/1c/47/b2/cd3f-4754-a03a-6451890dc615/thumb.jpg"
+    },
+    {
+      "provider": "panoramax",
+      "lon": 2.3414097,
+      "lat": 48.8865792,
+      "url": "https://panoramax.openstreetmap.fr/derivates/a4/09/a1/22/46eb-46d1-af8e-4fe53974bdcd/thumb.jpg"
+    },
+    {
+      "provider": "panoramax",
+      "lon": 2.3413891,
+      "lat": 48.8865803,
+      "url": "https://panoramax.openstreetmap.fr/derivates/7e/2f/76/fb/ab0e-489d-b68d-00ed796a1a20/thumb.jpg"
+    },
+    {
+      "provider": "panoramax",
+      "lon": 2.3414012,
+      "lat": 48.8865874,
+      "url": "https://panoramax.openstreetmap.fr/derivates/97/78/d9/01/b3f8-4ad0-80ab-a361391f6703/thumb.jpg"
+    },
+    {
+      "provider": "panoramax",
+      "lon": 2.341394625,
+      "lat": 48.886589625,
+      "url": "https://panoramax.openstreetmap.fr/derivates/35/95/52/18/c315-4788-847b-b15f8315227f/thumb.jpg"
+    }
+  ]
+}

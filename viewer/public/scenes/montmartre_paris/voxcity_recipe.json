@@ -1,0 +1,28 @@
+{
+  "rectangle_vertices": [
+    [
+      2.3396,
+      48.88555
+    ],
+    [
+      2.3396,
+      48.8876
+    ],
+    [
+      2.3432,
+      48.8876
+    ],
+    [
+      2.3432,
+      48.88555
+    ]
+  ],
+  "meshsize": 2.0,
+  "building_source": "OpenStreetMap",
+  "building_complementary_source": "Microsoft Building Footprints",
+  "canopy_height_source": "High Resolution 1m Global Canopy Height Maps v2",
+  "dem_source": "Copernicus DEM GLO-30",
+  "land_cover_source": "ESA WorldCover",
+  "axes_convention": "north,east,up",
+  "note": "Install `pip install 'royoterra[voxcity]'` to run solar irradiance, SVF, or GVI simulations on this exact AOI."
+}

@@ -1,0 +1,98 @@
+{
+  "scenes": [
+    {
+      "id": "montmartre_paris",
+      "name": "Montmartre — Place du Tertre & Abords",
+      "region": "Paris, France",
+      "stats": {
+        "buildings_total": 157,
+        "buildings_provenance": {
+          "real": 2,
+          "estimated": 109,
+          "inferred": 46
+        },
+        "buildings_by_height_source": {
+          "footprint_heuristic": 46,
+          "osm_height": 2,
+          "osm_levels": 84,
+          "overture_floors": 18,
+          "overture_height": 7
+        },
+        "buildings_by_footprint_source": {
+          "osm": 1,
+          "osm+overture": 125,
+          "overture": 31
+        },
+        "roads_total": 122,
+        "trees_total": 140,
+        "trees_provenance": {
+          "real": 62,
+          "estimated": 78,
+          "inferred": 0
+        },
+        "barriers_total": 31,
+        "barriers_provenance": {
+          "real": 31,
+          "estimated": 0,
+          "inferred": 0
+        },
+        "areas_total": 4,
+        "props_total": 72,
+        "terrain_relief_m": 31.51,
+        "area_width_m": 264.0,
+        "area_depth_m": 228.0
+      },
+      "origin_wgs84": {
+        "lat": 48.886575,
+        "lon": 2.3414,
+        "min_elev_m": 104.83
+      },
+      "path": "./scenes/montmartre_paris/scene.json"
+    },
+    {
+      "id": "san_miguel_4manzanas",
+      "name": "San Miguel — Barrio Llico (4 Manzanas)",
+      "region": "Santiago, Chile",
+      "stats": {
+        "buildings_total": 285,
+        "buildings_provenance": {
+          "real": 0,
+          "estimated": 1,
+          "inferred": 284
+        },
+        "buildings_by_height_source": {
+          "footprint_heuristic": 284,
+          "osm_levels": 1
+        },
+        "buildings_by_footprint_source": {
+          "osm+overture": 75,
+          "overture": 210
+        },
+        "roads_total": 30,
+        "trees_total": 194,
+        "trees_provenance": {
+          "real": 0,
+          "estimated": 157,
+          "inferred": 37
+        },
+        "barriers_total": 180,
+        "barriers_provenance": {
+          "real": 0,
+          "estimated": 0,
+          "inferred": 180
+        },
+        "areas_total": 4,
+        "props_total": 55,
+        "terrain_relief_m": 5.46,
+        "area_width_m": 302.0,
+        "area_depth_m": 249.6
+      },
+      "origin_wgs84": {
+        "lat": -33.504425,
+        "lon": -70.647975,
+        "min_elev_m": 551.61
+      },
+      "path": "./scenes/san_miguel_4manzanas/scene.json"
+    }
+  ]
+}
