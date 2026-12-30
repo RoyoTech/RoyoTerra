@@ -427,6 +427,75 @@ body {
   color: #fff;
 }
 
+.action-btn.compact-btn {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+}
+
+.key-row {
+  display: flex;
+  gap: 6px;
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  outline: none;
+}
+
+.text-input::placeholder {
+  color: rgba(226, 232, 240, 0.48);
+}
+
+.key-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+}
+
+.tiles-status {
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tiles-status.ok {
+  color: #6ee7b7;
+}
+
+.tiles-status.err {
+  color: #fca5a5;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 10.5px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.key-help {
+  font-size: 10px;
+  color: rgba(226, 232, 240, 0.56);
+}
+
+.key-help a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
 /* Inspector card */
 .inspector-card {
   position: fixed;

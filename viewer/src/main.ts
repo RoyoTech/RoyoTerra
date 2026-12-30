@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { WorldCollider } from "./physics/worldCollider";
 import { computeSunDirection } from "./scene/solar";
+import { createGoogle3DTilesLayer, type Google3DTilesHandle } from "./scene/google3dTiles";
 import { buildWorld, type BuiltWorld } from "./scene/worldBuilder";
 import { createProceduralTextures } from "./textures/procedural";
 import type {
@@ -90,7 +91,10 @@ let activeManifest: SceneManifest | null = null;
 let activeWorldData: WorldData | null = null;
 let activeCollider: WorldCollider | null = null;
 let builtWorld: BuiltWorld | null = null;
+let googleTiles: Google3DTilesHandle | null = null;
 let navMode: NavMode = "walk";
+
+const GMAPS_STORAGE_KEY = "royoterra_gmaps_key";
 
 // Player state (walk / fly)
 const playerPos = new THREE.Vector3(0, EYE_HEIGHT, 0);
@@ -134,6 +138,80 @@ const inspCard = document.getElementById("inspector-card")!;
 const inspBadge = document.getElementById("insp-badge")!;
 const inspTitle = document.getElementById("insp-title")!;
 const inspBody = document.getElementById("insp-body")!;
+const gmapsKeyInput = document.getElementById("gmaps-key-input") as HTMLInputElement;
+const btnLoadTiles = document.getElementById("btn-load-3dtiles") as HTMLButtonElement;
+const btnClearTiles = document.getElementById("btn-clear-3dtiles") as HTMLButtonElement;
+const tilesStatusEl = document.getElementById("tiles-status")!;
+const tilesOffsetRow = document.getElementById("tiles-offset-row")!;
+const tilesOffsetSlider = document.getElementById("tiles-offset-slider") as HTMLInputElement;
+const tilesOffsetLabel = document.getElementById("tiles-offset-label")!;
+
+function setOpenLayerVisibilityFor3DTiles(active: boolean) {
+  if (!builtWorld) return;
+  builtWorld.terrainMesh.visible = !active;
+  builtWorld.buildingsGroup.visible = !active;
+  builtWorld.treesGroup.visible = !active && chkTrees.checked;
+  builtWorld.roadsGroup.visible = !active && basemapSelect.value !== "esri";
+  builtWorld.areasGroup.visible = !active && basemapSelect.value !== "esri";
+  builtWorld.setShowFences(!active, chkFences.checked);
+}
+
+function updateAttributionBar() {
+  if (!activeManifest) return;
+  if (googleTiles) {
+    attrBar.textContent = `${googleTiles.getAttributionText()} · Overlays: © OpenStreetMap contributors`;
+    return;
+  }
+  const activeAttrs = activeManifest.sources
+    .filter((s) => s.status === "used")
+    .map((s) => `${s.attribution} (${s.license})`)
+    .join(" · ");
+  attrBar.textContent = `Data: ${activeAttrs} · Optional live satellite: © Esri`;
+}
+
+function disableGoogle3DTiles(clearStored = false) {
+  if (googleTiles) {
+    scene.remove(googleTiles.wrapper);
+    googleTiles.dispose();
+    googleTiles = null;
+  }
+  if (clearStored) {
+    localStorage.removeItem(GMAPS_STORAGE_KEY);
+    gmapsKeyInput.value = "";
+  }
+  tilesStatusEl.textContent = "Off · using open data stack";
+  tilesStatusEl.className = "tiles-status";
+  btnClearTiles.classList.add("hidden");
+  tilesOffsetRow.classList.add("hidden");
+  setOpenLayerVisibilityFor3DTiles(false);
+  updateAttributionBar();
+}
+
+function enableGoogle3DTiles(apiKey: string) {
+  const key = apiKey.trim();
+  if (!key || !activeManifest) return;
+  disableGoogle3DTiles(false);
+  localStorage.setItem(GMAPS_STORAGE_KEY, key);
+  tilesStatusEl.textContent = "Connecting…";
+  tilesStatusEl.className = "tiles-status";
+  btnClearTiles.classList.remove("hidden");
+  tilesOffsetRow.classList.remove("hidden");
+
+  googleTiles = createGoogle3DTilesLayer(key, activeManifest, camera, renderer, (msg, isErr) => {
+    tilesStatusEl.textContent = msg;
+    tilesStatusEl.className = `tiles-status ${isErr ? "err" : msg.startsWith("Active") ? "ok" : ""}`;
+    if (isErr) {
+      setOpenLayerVisibilityFor3DTiles(false);
+    } else if (msg.startsWith("Active")) {
+      setOpenLayerVisibilityFor3DTiles(true);
+    }
+    updateAttributionBar();
+  });
+  googleTiles.setManualOffsetY(parseFloat(tilesOffsetSlider.value) || 0);
+  scene.add(googleTiles.wrapper);
+  setOpenLayerVisibilityFor3DTiles(true);
+  updateAttributionBar();
+}
 
 function formatHour(h: number): string {
   const hh = Math.floor(h);
@@ -267,11 +345,7 @@ function renderMetadataUI(m: SceneManifest) {
     )
     .join("");
 
-  const activeAttrs = m.sources
-    .filter((s) => s.status === "used")
-    .map((s) => `${s.attribution} (${s.license})`)
-    .join(" · ");
-  attrBar.textContent = `Data: ${activeAttrs} · Optional live satellite: © Esri`;
+  updateAttributionBar();
 
   if (m.files.glb) {
     btnGlb.href = `./scenes/${m.id}/${m.files.glb}`;
@@ -379,6 +453,8 @@ async function loadScene(sceneId: string) {
     builtWorld.dispose();
     builtWorld = null;
   }
+  const prevGmapsKey = googleTiles ? gmapsKeyInput.value || localStorage.getItem(GMAPS_STORAGE_KEY) : null;
+  if (googleTiles) disableGoogle3DTiles(false);
 
   activeManifest = manifest;
   activeWorldData = world;
@@ -415,6 +491,12 @@ async function loadScene(sceneId: string) {
   const bm = basemapSelect.value as BasemapMode;
   if (bm !== "vector") await builtWorld.setBasemap(bm);
 
+  // Restore Google Photorealistic 3D Tiles seamlessly when switching territories
+  const keyToUse = prevGmapsKey || gmapsKeyInput.value.trim();
+  if (keyToUse && (prevGmapsKey || localStorage.getItem(GMAPS_STORAGE_KEY))) {
+    enableGoogle3DTiles(keyToUse);
+  }
+
   loadingOverlay.classList.add("fade-out");
 }
 
@@ -438,7 +520,10 @@ function stepWalkPhysics(forwardInput: number, rightInput: number, dt: number): 
   playerPos.x = next.x;
   playerPos.z = next.z;
 
-  const groundY = activeCollider.sampleWalkableY(playerPos.x, playerPos.z);
+  let groundY = activeCollider.sampleWalkableY(playerPos.x, playerPos.z);
+  if (googleTiles && googleTiles.getStats().loaded) {
+    groundY = googleTiles.sampleMeshY(playerPos.x, playerPos.z, groundY);
+  }
   if (grounded) {
     playerPos.y = THREE.MathUtils.lerp(playerPos.y, groundY + EYE_HEIGHT, Math.min(1, dt * 16));
     velY = 0;
@@ -561,6 +646,22 @@ chkShadows.addEventListener("change", () => {
   sunLight.castShadow = chkShadows.checked;
 });
 
+btnLoadTiles.addEventListener("click", () => {
+  const key = gmapsKeyInput.value.trim() || localStorage.getItem(GMAPS_STORAGE_KEY) || "";
+  if (!key) {
+    tilesStatusEl.textContent = "Paste a Google Map Tiles API key first";
+    tilesStatusEl.className = "tiles-status err";
+    return;
+  }
+  enableGoogle3DTiles(key);
+});
+btnClearTiles.addEventListener("click", () => disableGoogle3DTiles(true));
+tilesOffsetSlider.addEventListener("input", () => {
+  const v = parseFloat(tilesOffsetSlider.value) || 0;
+  tilesOffsetLabel.textContent = `${v >= 0 ? "+" : ""}${v.toFixed(1)} m`;
+  googleTiles?.setManualOffsetY(v);
+});
+
 // Expose verification hook
 window.__royoterra = {
   getState: () => ({
@@ -651,6 +752,11 @@ function animate(now: number) {
     orbitControls.update();
   }
 
+  if (googleTiles) {
+    googleTiles.update(camera, renderer);
+    if (fpsFrames === 0) updateAttributionBar();
+  }
+
   renderer.render(scene, camera);
   drawMinimap();
 
@@ -665,11 +771,25 @@ function animate(now: number) {
 
 async function init() {
   try {
+    // Support optional BYO key via URL query (?gmaps_key=...) without storing it in repo
+    const params = new URLSearchParams(window.location.search);
+    const urlKey = params.get("gmaps_key")?.trim();
+    const storedKey = urlKey || localStorage.getItem(GMAPS_STORAGE_KEY) || "";
+    if (storedKey) {
+      gmapsKeyInput.value = storedKey;
+      if (urlKey) {
+        localStorage.setItem(GMAPS_STORAGE_KEY, urlKey);
+        params.delete("gmaps_key");
+        const cleanQuery = params.toString();
+        window.history.replaceState({}, "", `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ""}`);
+      }
+    }
+
     const idx = (await fetch("./scenes/index.json").then((r) => r.json())) as { scenes: SceneIndexEntry[] };
     sceneSelect.innerHTML = idx.scenes
       .map((s) => `<option value="${s.id}">${s.name}</option>`)
       .join("");
-    const requested = new URLSearchParams(window.location.search).get("scene");
+    const requested = params.get("scene");
     const first =
       requested && idx.scenes.some((s) => s.id === requested)
         ? requested

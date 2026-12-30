@@ -44,6 +44,8 @@ Give RoyoTerra **any territory on Earth** (a preset, a bounding box, or a place 
   - **Walk mode (`WASD` + mouse look + `Shift` sprint + `Space` jump)** with gravity, raised sidewalk curb step-up, and solid collision against buildings, fences/*rejas*, walls, tree trunks, and poles.
   - **Fly mode (`F`)** and **Orbit overview (`O`)**.
   - **Provenance Overlay (`P`)**, click-to-inspect entity drawer, real-latitude solar time slider, live 2D minimap, basemap switcher, and one-click **`city.glb` export**.
+- **Photorealistic 3D Tiles (Optional BYO Key)**:
+  - Open **Controls → Photorealistic 3D Tiles (BYO Key)** to stream **Google Photorealistic 3D Tiles** (`3d-tiles-renderer`, Draco-decoded) directly inside your browser using your own free-tier API key — aligned to RoyoTerra's local ENU frame with automatic downward raycast geoid grounding, street signs, lab perimeter, minimap, and Walk/Fly/Orbit. Setup guide: [docs/photorealistic-3d.md](docs/photorealistic-3d.md).
 - **Adaptive, Interoperable Architecture (ACA)**:
   - Pluggable Python providers (`royoterra/providers/`) cleanly decoupled from the local-ENU fusion engine (`royoterra/fusion/`) and Three.js viewer (`viewer/`).
   - Exports standard **glTF 2.0 (`city.glb`)** (opens in Blender, Godot, Unity, Unreal), **GeoJSON**, and an optional **VoxCity (MIT)** interoperability recipe (`voxcity_recipe.json`).

@@ -14,7 +14,7 @@
     ],
     "yawDeg": 28,
     "pitchDeg": 2.3,
-    "fps": 3,
+    "fps": 5,
     "stats": {
       "buildings_total": 285,
       "buildings_provenance": {
@@ -88,7 +88,7 @@
     ],
     "yawDeg": -65,
     "pitchDeg": 2.3,
-    "fps": 3,
+    "fps": 1,
     "stats": {
       "buildings_total": 157,
       "buildings_provenance": {

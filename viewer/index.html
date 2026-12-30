@@ -75,6 +75,32 @@
       </div>
 
       <div class="panel-section">
+        <div class="section-label">Photorealistic 3D Tiles (BYO Key)</div>
+        <div class="key-row">
+          <input
+            id="gmaps-key-input"
+            type="password"
+            class="text-input"
+            placeholder="Google Map Tiles API key…"
+            autocomplete="off"
+          />
+          <button id="btn-load-3dtiles" class="action-btn primary compact-btn">Load</button>
+        </div>
+        <div class="key-meta-row">
+          <span id="tiles-status" class="tiles-status">Off · using open data stack</span>
+          <button id="btn-clear-3dtiles" class="link-btn hidden">Disable</button>
+        </div>
+        <label id="tiles-offset-row" class="slider-row hidden">
+          <span>3D Tiles Y Offset <strong id="tiles-offset-label">0.0 m</strong></span>
+          <input id="tiles-offset-slider" type="range" min="-25" max="25" step="0.5" value="0" />
+        </label>
+        <div class="key-help">
+          Stored only in your browser ·
+          <a href="https://github.com/RoyoTech/RoyoTerra/blob/main/docs/photorealistic-3d.md" target="_blank" rel="noopener">Free key setup</a>
+        </div>
+      </div>
+
+      <div class="panel-section">
         <div class="section-label">Scene Fidelity Summary</div>
         <div id="scene-stats" class="stats-grid"></div>
       </div>
