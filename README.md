@@ -3,6 +3,8 @@
 > **The real world, reconstructed digitally.**  
 > Universal open-source engine for automatic generation of 3D, georeferenced, physically navigable digital twins from free and legally reusable open geospatial data.
 
+**Live Interactive 3D Explorer:** [https://royotech.github.io/RoyoTerra/](https://royotech.github.io/RoyoTerra/) *(San Miguel, Santiago & Montmartre, Paris — walk, fly, inspect provenance, export GLB)*
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776AB.svg)](pyproject.toml)
 [![Three.js](https://img.shields.io/badge/viewer-Three.js%20%2B%20TypeScript-0ea5e9.svg)](viewer/)
