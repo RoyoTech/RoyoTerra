@@ -83,19 +83,22 @@ def main() -> None:
             print(f"[verify] Opening {url}")
             page.goto(url, wait_until="domcontentloaded", timeout=30000)
             page.wait_for_function("() => window.__royoterra && window.__royoterra.getState().sceneId !== null", timeout=30000)
-            time.sleep(1.5)
-            wait_for_frames(page, 10)
+            time.sleep(4.0)
+            wait_for_frames(page, 12)
 
             state_sm = page.evaluate("() => window.__royoterra.getState()")
             report["san_miguel_initial"] = state_sm
             print("[verify] San Miguel loaded:", json.dumps(state_sm["stats"], indent=2))
 
-            # 1. Street-level sidewalk walk view (default spawn)
+            # 1. Default live Esri z19 aerial overview (real ground + real roofs + surrounding city apron!)
+            page.screenshot(path=str(OUT_DIR / "san_miguel_aerial.png"))
+
+            # 2. Street-level sidewalk walk view
             page.evaluate("() => window.__royoterra.setCameraPose(86, 4.9, 68, 16, -2)")
             wait_for_frames(page, 10)
             page.screenshot(path=str(OUT_DIR / "san_miguel_street.png"))
 
-            # 2. Physics & collision test (walk straight ahead into neighborhood obstacles)
+            # 3. Physics & collision test (walk straight ahead into neighborhood obstacles)
             page.evaluate("() => window.__royoterra.setMode('walk')")
             wait_for_frames(page, 4)
             walk_res = page.evaluate("() => window.__royoterra.stepWalk(1, 0, 0.05, 80)")
@@ -104,27 +107,27 @@ def main() -> None:
             report["walk_physics_test"] = {"result": walk_res, "colliders": col_counts}
             print("[verify] Walk physics test:", walk_res, "colliders:", col_counts)
 
-            # 3. Aerial orbit overview of the 4 blocks
-            page.evaluate("() => window.__royoterra.setOrbitPose([165, 130, 175], [0, 4, 0])")
+            # 4. Crisp oblique view over the 4 blocks
+            page.evaluate("() => window.__royoterra.setOrbitPose([155, 115, 165], [0, 4, 0])")
             wait_for_frames(page, 10)
             page.screenshot(path=str(OUT_DIR / "san_miguel_aerial.png"))
 
-            # 4. Provenance map overlay (REAL / ESTIMATED / INFERRED)
+            # 5. Provenance map overlay (REAL / ESTIMATED / INFERRED)
             page.evaluate("() => window.__royoterra.setProvenance(true)")
             wait_for_frames(page, 8)
             page.screenshot(path=str(OUT_DIR / "san_miguel_provenance.png"))
             page.evaluate("() => window.__royoterra.setProvenance(false)")
 
-            # 5. Low fly shot looking across Avenida Departamental crosswalk, bus stop, houses & rejas
+            # 6. Low fly shot looking across Avenida Departamental crosswalk, houses & trees
             page.evaluate("() => window.__royoterra.setCameraPose(-42, 7.5, 92, -32, -10)")
             wait_for_frames(page, 8)
             page.screenshot(path=str(OUT_DIR / "san_miguel_closeup.png"))
 
-            # 6. Load second territory (Montmartre, Paris) without code changes!
+            # 7. Load second territory (Montmartre, Paris) without code changes!
             print("[verify] Switching to montmartre_paris...")
             page.evaluate("() => window.__royoterra.loadScene('montmartre_paris')")
-            time.sleep(1.5)
-            wait_for_frames(page, 10)
+            time.sleep(4.0)
+            wait_for_frames(page, 12)
             state_mm = page.evaluate("() => window.__royoterra.getState()")
             report["montmartre_initial"] = state_mm
             print("[verify] Montmartre loaded:", json.dumps(state_mm["stats"], indent=2))

@@ -391,9 +391,9 @@ async function loadScene(sceneId: string) {
     world.props
   );
 
-  builtWorld = buildWorld(manifest, terrain, world, activeCollider, textures, showInspector);
+  builtWorld = buildWorld(manifest, terrain, world, activeCollider, textures);
   builtWorld.treesGroup.visible = chkTrees.checked;
-  builtWorld.fencesGroup.visible = chkFences.checked;
+  builtWorld.setShowFences(true, chkFences.checked);
   builtWorld.labelsGroup.visible = chkLabels.checked;
   builtWorld.boundaryGroup.visible = chkBoundary.checked;
   builtWorld.setProvenanceMode(chkProvenance.checked);
@@ -403,9 +403,15 @@ async function loadScene(sceneId: string) {
   updateLighting(parseFloat(timeSlider.value));
   renderMetadataUI(manifest);
   resetSpawn();
+  // Start in crisp elevated Orbit view so the real aerial neighborhood is immediately recognizable!
+  setMode("orbit");
+  const wSpan = activeManifest.stats.area_width_m ?? 280;
+  orbitControls.target.set(0, 4, 0);
+  camera.position.set(wSpan * 0.42, wSpan * 0.48, wSpan * 0.52);
+  orbitControls.update();
   sceneSelect.value = sceneId;
 
-  // Apply currently selected basemap if not vector
+  // Always apply live high-res z19 satellite onto ground + roofs by default
   const bm = basemapSelect.value as BasemapMode;
   if (bm !== "vector") await builtWorld.setBasemap(bm);
 
@@ -542,7 +548,7 @@ chkTrees.addEventListener("change", () => {
   if (builtWorld) builtWorld.treesGroup.visible = chkTrees.checked;
 });
 chkFences.addEventListener("change", () => {
-  if (builtWorld) builtWorld.fencesGroup.visible = chkFences.checked;
+  if (builtWorld) builtWorld.setShowFences(true, chkFences.checked);
 });
 chkLabels.addEventListener("change", () => {
   if (builtWorld) builtWorld.labelsGroup.visible = chkLabels.checked;

@@ -1,11 +1,11 @@
 {
   "san_miguel_initial": {
     "sceneId": "san_miguel_4manzanas",
-    "mode": "walk",
+    "mode": "orbit",
     "cameraPos": [
-      -13.47,
-      6.06,
-      65.99
+      126.84,
+      144.96,
+      157.04
     ],
     "playerPos": [
       -13.47,
@@ -14,7 +14,7 @@
     ],
     "yawDeg": 28,
     "pitchDeg": 2.3,
-    "fps": 8,
+    "fps": 3,
     "stats": {
       "buildings_total": 285,
       "buildings_provenance": {
@@ -75,11 +75,11 @@
   },
   "montmartre_initial": {
     "sceneId": "montmartre_paris",
-    "mode": "walk",
+    "mode": "orbit",
     "cameraPos": [
-      -40.34,
-      27.23,
-      6.12
+      110.88,
+      126.72,
+      137.28
     ],
     "playerPos": [
       -40.34,
@@ -88,7 +88,7 @@
     ],
     "yawDeg": -65,
     "pitchDeg": 2.3,
-    "fps": 2,
+    "fps": 3,
     "stats": {
       "buildings_total": 157,
       "buildings_provenance": {
