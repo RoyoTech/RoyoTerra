@@ -648,8 +648,10 @@ body.pointer-locked .crosshair {
   opacity: 1;
 }
 
-@media (max-width: 780px) {
-  .control-panel { width: calc(100vw - 28px); max-height: 50vh; }
+@media (max-width: 900px) {
+  .top-bar { flex-wrap: wrap; }
+  .control-panel { top: 118px; width: calc(100vw - 28px); max-height: 55vh; }
+  .inspector-card { top: 118px; width: min(270px, calc(100vw - 28px)); }
   .hints-bar { display: none; }
   .brand-sub { max-width: 140px; }
 }
