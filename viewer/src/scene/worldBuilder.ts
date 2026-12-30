@@ -15,6 +15,8 @@ import type {
 export interface BuiltWorld {
   root: THREE.Group;
   terrainMesh: THREE.Mesh;
+  apronMesh: THREE.Mesh;
+  propsGroup: THREE.Group;
   buildingsGroup: THREE.Group;
   treesGroup: THREE.Group;
   fencesGroup: THREE.Group;
@@ -1010,6 +1012,8 @@ export function buildWorld(
   return {
     root,
     terrainMesh,
+    apronMesh: apron,
+    propsGroup,
     buildingsGroup,
     treesGroup,
     fencesGroup,

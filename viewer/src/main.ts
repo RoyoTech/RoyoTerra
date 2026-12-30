@@ -38,6 +38,7 @@ declare global {
         pos: [number, number, number];
       };
       getCollisionCounts: () => Record<string, number>;
+      getGoogleTilesDebug: () => Record<string, unknown> | null;
     };
   }
 }
@@ -149,6 +150,8 @@ const tilesOffsetLabel = document.getElementById("tiles-offset-label")!;
 function setOpenLayerVisibilityFor3DTiles(active: boolean) {
   if (!builtWorld) return;
   builtWorld.terrainMesh.visible = !active;
+  builtWorld.apronMesh.visible = !active;
+  builtWorld.propsGroup.visible = !active;
   builtWorld.buildingsGroup.visible = !active;
   builtWorld.treesGroup.visible = !active && chkTrees.checked;
   builtWorld.roadsGroup.visible = !active && basemapSelect.value !== "esri";
@@ -723,6 +726,21 @@ window.__royoterra = {
     };
   },
   getCollisionCounts: () => activeCollider?.counts ?? {},
+  getGoogleTilesDebug: () => {
+    if (!googleTiles) return null;
+    const box = new THREE.Box3().setFromObject(googleTiles.wrapper);
+    let meshes = 0;
+    googleTiles.tiles.group.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) meshes++;
+    });
+    return {
+      ...googleTiles.getStats(),
+      meshes,
+      wrapperPosY: Number(googleTiles.wrapper.position.y.toFixed(2)),
+      bboxMin: box.min.toArray().map((v) => Number(v.toFixed(1))),
+      bboxMax: box.max.toArray().map((v) => Number(v.toFixed(1))),
+    };
+  },
 };
 
 // Render loop
